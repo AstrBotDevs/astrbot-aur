@@ -87,7 +87,7 @@ EOF
     if [[ "$expected_starts" -eq 1 && "$start_status" -ne 0 ]]; then
         grep -Fq 'Failed to restart' "$output_file" || fail "$label did not report restart failure"
         [[ -d "$cache_dir/update-snapshots/${instance}-venv-backup" ]] || fail "$label removed backup after restored-service start failure"
-        find "$root" -maxdepth 1 -type d -name '.venv.rollback.*' -print -quit | grep -q . || fail "$label removed exchanged venv after start failure"
+        find "$root" -maxdepth 1 -type d -name '.venv.rollback.*' -print -quit | grep . >/dev/null || fail "$label removed exchanged venv after start failure"
     fi
     flock -n "$root/.venv-maintenance.lock" true || fail "$label leaked maintenance lock"
 }

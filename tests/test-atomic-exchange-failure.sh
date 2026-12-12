@@ -14,5 +14,5 @@ chmod +x "$tmp/bin/mv"
 if PATH="$tmp/bin:$PATH" restore_venv_backup_atomically "$ASTRBOT_ROOT/.venv" "$tmp/cache/backup" sync_failure; then fail 'forced exchange failure succeeded'; fi
 [[ $(cat "$ASTRBOT_ROOT/.venv/.astrbot-app-version") == current ]] || fail 'exchange failure changed destination'
 [[ -d "$tmp/cache/backup" ]] || fail 'exchange failure removed source backup'
-find "$ASTRBOT_ROOT" -maxdepth 1 -type d -name '.venv.rollback.*' -print -quit | grep -q . && fail 'pre-exchange stage leaked'
+find "$ASTRBOT_ROOT" -maxdepth 1 -type d -name '.venv.rollback.*' -print -quit | grep . >/dev/null && fail 'pre-exchange stage leaked'
 printf 'PASS: exchange failure preserves live venv and backup.\n'
