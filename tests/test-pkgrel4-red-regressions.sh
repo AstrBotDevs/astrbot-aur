@@ -87,7 +87,7 @@ EOF
 
 test_lock_contract_red() {
     grep -Fq '/usr/bin/flock' "$unit" && fail "pkgrel4 unexpectedly has flock service locking"
-    pacman -Qi astrbot-git | grep -Eq 'Depends On.*(^|[[:space:]])util-linux([[:space:]]|$)' && fail "pkgrel4 unexpectedly declares util-linux"
+    pacman -Qi astrbot-git | grep -E 'Depends On.*(^|[[:space:]])util-linux([[:space:]]|$)' >/dev/null && fail "pkgrel4 unexpectedly declares util-linux"
     printf 'RED locking: pkgrel4 unit and package metadata have no flock contract.\n'
 }
 

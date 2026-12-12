@@ -103,7 +103,7 @@ wait_for_dashboard_listener() {
         if systemctl is-failed --quiet "$unit"; then
             fail "service failed before dashboard port ${port} became ready"
         fi
-        if ss -lntH "( sport = :${port} )" | grep -q .; then
+        if ss -lntH "( sport = :${port} )" | grep . >/dev/null; then
             return 0
         fi
         sleep 2
@@ -242,7 +242,7 @@ assert_login_status "$password_one" 401
 assert_login_status "$password_two" 200
 assert_journal_omits_secret "$password_one"
 assert_journal_omits_secret "$password_two"
-if journalctl -u "$unit" --no-pager -o cat | grep -Fq 'Initial password:'; then
+if journalctl -u "$unit" --no-pager -o cat | grep -F 'Initial password:' >/dev/null; then
     fail_without_journal "journal contains the dashboard initial-password marker"
 fi
 
